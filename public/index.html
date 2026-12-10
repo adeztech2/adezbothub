@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0B0D12">
+  <meta name="theme-color" content="#080B12">
   <title>ADEZ BOT HUB</title>
   <style>
     :root {
@@ -342,6 +342,183 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
+    /* ADEZ BOT HUB blue-black dashboard theme */
+    :root {
+      color-scheme: dark;
+      --bg: #080B12; --surface: #0E1420; --card: #111A29; --card-hover: #162238;
+      --purple: #3B82F6; --purple-soft: rgba(59,130,246,.15); --blue: #60A5FA;
+      --white: #F8FAFC; --text: #E4ECF7; --muted: #96A4BA; --dim: #718097;
+      --border: rgba(148,163,184,.16); --green: #34D399; --red: #FB7185; --amber: #FBBF24;
+      --shadow: 0 16px 42px rgba(0,0,0,.34);
+    }
+    body { color: var(--text); background: radial-gradient(ellipse at 82% -12%,rgba(37,99,235,.18),transparent 34%),radial-gradient(ellipse at 8% 90%,rgba(14,165,233,.06),transparent 28%),#080B12; }
+    h1,h2,h3 { color: #F8FAFC; }
+    a { color: #8DB8FF; }
+    a:hover { color: #B5D0FF; }
+    .sidebar { background: rgba(9,13,22,.96); border-right-color: rgba(148,163,184,.14); box-shadow: 8px 0 30px rgba(0,0,0,.16); }
+    .brand { color: #F8FAFC; }
+    .brand:hover { color: #FFFFFF; }
+    .brand-mark { border-color: rgba(96,165,250,.3); color: #9CC5FF; background: linear-gradient(145deg,rgba(37,99,235,.32),rgba(14,165,233,.13)); box-shadow: inset 0 1px rgba(255,255,255,.08),0 7px 23px rgba(37,99,235,.2); }
+    .brand-copy span,.nav-label { color: #7D8AA1; }
+    .nav-link { color: #A7B3C7; }
+    .nav-link:hover { color: #F4F8FF; background: rgba(255,255,255,.045); }
+    .nav-link.active { color: #D7E7FF; background: linear-gradient(100deg,rgba(37,99,235,.23),rgba(37,99,235,.08)); border-color: rgba(96,165,250,.22); }
+    .nav-link.active svg,.welcome-kicker svg { color: #60A5FA; }
+    .nav-link.active:before { background: #3B82F6; box-shadow: 0 0 12px rgba(59,130,246,.62); }
+    .wallet-mini { border-color: rgba(96,165,250,.22); background: linear-gradient(145deg,rgba(37,99,235,.16),rgba(14,165,233,.07) 70%,rgba(255,255,255,.02)); }
+    .wallet-mini-label,.wallet-mini small,.sidebar-foot { color: #94A3B8; }
+    .wallet-mini-label svg,.sidebar-foot svg { color: #60A5FA; }
+    .sidebar-foot { border-top-color: rgba(148,163,184,.14); }
+    .topbar { background: rgba(8,11,18,.84); border-bottom-color: rgba(148,163,184,.14); box-shadow: 0 5px 22px rgba(0,0,0,.12); }
+    .crumb,.user-copy span { color: #8795AA; }
+    .topbar-title,.user-copy strong { color: #F3F6FC; }
+    .coin-chip { border-color: rgba(96,165,250,.24); color: #C7DEFF; background: rgba(37,99,235,.12); }
+    .coin-chip svg { color: #7DB4FF; }
+    .avatar { border-color: rgba(96,165,250,.28); color: #D8E8FF; background: linear-gradient(145deg,#2563EB,#12335E); }
+    .menu-toggle,.public-topbar { border-color: rgba(148,163,184,.16); color: #E4ECF7; background: #0E1420; }
+    .page-heading p,.section-head p,.stat-note,.bot-desc,.mu { color: #96A4BA; }
+    .eyebrow,.welcome-kicker { color: #7DB4FF; }
+    .welcome-panel { display: flex; align-items: center; justify-content: space-between; gap: 22px; border-color: rgba(96,165,250,.22); background: linear-gradient(112deg,#111D32,#0F1726 58%,#10213A); box-shadow: var(--shadow); }
+    .welcome-brand-art { display: block; flex: 0 0 clamp(120px,14vw,174px); width: clamp(120px,14vw,174px); aspect-ratio: 1; border: 1px solid rgba(96,165,250,.28); border-radius: 17px; object-fit: contain; background: #070A10; box-shadow: 0 10px 28px rgba(0,0,0,.35),0 0 28px rgba(37,99,235,.12); }
+    .auth-brand-art { display: block; width: 158px; height: 158px; margin-top: 19px; border: 1px solid rgba(96,165,250,.28); border-radius: 18px; object-fit: contain; background: #070A10; box-shadow: 0 10px 28px rgba(0,0,0,.35),0 0 28px rgba(37,99,235,.12); }
+    .welcome-panel:before { border-color: rgba(96,165,250,.13); box-shadow: 0 0 0 28px rgba(96,165,250,.025),0 0 0 58px rgba(96,165,250,.018); }
+    .welcome-panel:after { background: radial-gradient(circle,rgba(37,99,235,.2),transparent 70%); }
+    .welcome-panel p { color: #AAB8CC; }
+    .welcome-panel h2 { color: #F8FAFC; }
+    .stat-card,.card { border-color: rgba(148,163,184,.15); background: linear-gradient(145deg,#111A29,#0F1724); box-shadow: 0 8px 26px rgba(0,0,0,.17); }
+    .stat-card:hover,.bot-card:hover { border-color: rgba(96,165,250,.34); box-shadow: 0 16px 34px rgba(0,0,0,.28); }
+    .stat-top { color: #A2AEC1; }
+    .stat-icon { border-color: rgba(96,165,250,.23); color: #83B7FF; background: rgba(37,99,235,.14); }
+    .stat-icon.blue { border-color: rgba(56,189,248,.22); color: #7DD3FC; background: rgba(14,165,233,.12); }
+    .stat-icon.green { border-color: rgba(52,211,153,.2); color: #6EE7B7; background: rgba(16,185,129,.1); }
+    .stat-value { color: #F8FAFC; }
+    .heading-count { border-color: rgba(148,163,184,.17); color: #AAB6C9; background: rgba(15,23,36,.9); }
+    .heading-count strong,.section-head h3 { color: #F3F6FC; }
+    .bot-card { background: #101827; }
+    .bot-card img { border-bottom-color: rgba(148,163,184,.14); background: linear-gradient(135deg,#14243B,#111A29); }
+    .bot-card-body { background: #101827; }
+    .bot-card-title h3,.deployment-name h3 { color: #F3F6FC; }
+    .bot-desc { color: #98A6BB; }
+    .bot-card-footer,.deployment-actions { border-top-color: rgba(148,163,184,.15); }
+    .coin-cost { color: #B8D5FF; }
+    .coin-cost svg { color: #60A5FA; }
+    .empty-state { border-color: rgba(148,163,184,.22); color: #98A6BB; background: rgba(17,26,41,.55); }
+    .empty-state strong { color: #E4ECF7; }
+    .status-pill { border-color: rgba(148,163,184,.18); color: #B5C0D0; background: rgba(148,163,184,.07); }
+    .status-pill.running { border-color: rgba(52,211,153,.22); color: #79E6BB; background: rgba(16,185,129,.1); }
+    .status-pill.queued,.status-pill.building { border-color: rgba(251,191,36,.23); color: #F6D782; background: rgba(245,158,11,.1); }
+    .status-pill.stopped { border-color: rgba(148,163,184,.2); color: #BAC5D5; background: rgba(148,163,184,.08); }
+    .status-pill.crashed,.status-pill.failed { border-color: rgba(251,113,133,.23); color: #FF9AA9; background: rgba(244,63,94,.1); }
+    .deployment-error,.notice { border-color: rgba(251,113,133,.22); color: #FF9AA9; background: rgba(244,63,94,.09); }
+    .deployment-name p { color: #96A4BA; }
+    .wallet-card,.wallet-aside { border-color: rgba(148,163,184,.15); background: linear-gradient(145deg,#111A29,#0F1724); }
+    .wallet-card:after { background: radial-gradient(circle,rgba(37,99,235,.18),transparent 69%); }
+    .price-line { color: #F3F6FC; }
+    .wallet-aside { background: linear-gradient(145deg,#11213A,#101827 65%); }
+    .wallet-aside strong { color: #F8FAFC; }
+    .admin-section-head h3 { color: #F3F6FC; }
+    .admin-bot-row,.table-wrap { border-color: rgba(148,163,184,.16); background: #101827; }
+    .admin-bot-row strong,.user-cell strong { color: #E3EBF6; }
+    th { color: #96A4BA; background: #111A29; }
+    td { color: #C7D1E0; }
+    tbody tr:hover { background: rgba(96,165,250,.045); }
+    .badge { border-color: rgba(96,165,250,.24); color: #B8D5FF; background: rgba(37,99,235,.13); }
+    .blocked-label { color: #FF9AA9; }
+    label { color: #AEBBD0; }
+    input,select { border-color: rgba(148,163,184,.2); color: #E4ECF7; background: #0C1320; }
+    input::placeholder,select:invalid { color: #718097; }
+    input:hover,select:hover { border-color: rgba(148,163,184,.34); }
+    input:focus,select:focus { border-color: #3B82F6; color: #F8FAFC; background: #0E1727; box-shadow: 0 0 0 3px rgba(59,130,246,.17); }
+    .button,button { border-color: rgba(96,165,250,.28); color: #FFFFFF; background: linear-gradient(110deg,#2563EB,#3B82F6 64%,#1686D9); box-shadow: 0 6px 17px rgba(37,99,235,.23); }
+    .button:hover,button:hover { filter: brightness(1.08); box-shadow: 0 9px 23px rgba(37,99,235,.31); }
+    button.g,.button.g { border-color: rgba(148,163,184,.2); color: #C5D0E0; background: #121C2B; box-shadow: none; }
+    button.g:hover,.button.g:hover { border-color: rgba(96,165,250,.38); color: #EAF3FF; background: #17263A; }
+    button.danger { border-color: rgba(251,113,133,.24); color: #FF9AA9; background: rgba(244,63,94,.1); box-shadow: none; }
+    button.danger:hover { background: rgba(244,63,94,.17); }
+    .err { color: #FF9AA9; }
+    .auth-card { border-color: rgba(148,163,184,.17); background: linear-gradient(145deg,#121B2A,#0F1724); }
+    .auth-subtitle,.auth-intro p { color: #A1AEC2; }
+    .auth-feature { color: #BCC8D8; }
+    .auth-feature svg { color: #60A5FA; }
+    .auth-intro h2 span { color: #60A5FA !important; }
+    .setup-note { border-color: rgba(251,191,36,.23); color: #F2D78F; background: rgba(245,158,11,.09); }
+    .setup-note strong { color: #FFE7A8; }
+    dialog { border-color: rgba(96,165,250,.24); color: #E4ECF7; background: linear-gradient(145deg,#111A29,#0B111C); box-shadow: 0 28px 100px rgba(0,0,0,.68); }
+    dialog::backdrop { background: rgba(2,6,14,.76); backdrop-filter: blur(5px); }
+    dialog h3 { color: #F8FAFC; }
+    pre { border-color: rgba(148,163,184,.17); color: #D6E4F4; background: #070B12; }
+    footer { color: #738198; }
+    .market-controls { display: grid; grid-template-columns: minmax(180px,1fr) 170px auto; gap: 10px; margin: 0 0 16px; }
+    .market-search { position: relative; margin: 0; }
+    .market-search svg { position: absolute; left: 13px; top: 12px; width: 16px; height: 16px; color: #8292AA; pointer-events: none; }
+    .market-search input { margin: 0; padding-left: 38px; }
+    .market-controls select { min-height: 42px; padding: 8px 11px; border: 1px solid rgba(148,163,184,.2); border-radius: 10px; outline: 0; color: #C5D0E0; background: #0C1320; }
+    .market-meta { margin: -4px 0 13px; color: #8291A8; font-size: 11px; }
+    .bot-placeholder { display: grid; place-items: center; height: 184px; border-bottom: 1px solid rgba(148,163,184,.14); color: #7DB4FF; background: radial-gradient(circle at 50% 35%,#182942 0,#111C2D 48%,#0C1421 100%); }
+    .bot-placeholder svg { width: 45px; height: 45px; padding: 10px; border: 1px solid rgba(96,165,250,.24); border-radius: 15px; background: #111D30; box-shadow: 0 8px 22px rgba(37,99,235,.16); }
+    .bot-details-row { display: flex; flex-wrap: wrap; gap: 8px 15px; margin: 0 0 13px; color: #8E9DB2; font-size: 10px; }
+    .bot-details-row a { color: #8DB8FF; font-weight: 600; }
+    .bot-details-row span { display: inline-flex; align-items: center; gap: 5px; }
+    .bot-details-row svg { width: 13px; height: 13px; }
+    .deploy-stepper { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 10px 12px; border: 1px solid rgba(96,165,250,.2); border-radius: 12px; color: #A0AEC1; background: rgba(37,99,235,.08); font-size: 10px; }
+    .deploy-step { display: inline-flex; align-items: center; gap: 6px; }
+    .step-number { display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; color: #B8D5FF; background: rgba(37,99,235,.22); font-size: 10px; font-weight: 750; }
+    .deploy-step.current { color: #CDE2FF; font-weight: 700; }
+    .step-divider { flex: 1; height: 1px; background: rgba(96,165,250,.23); }
+    .deploy-summary { display: flex; align-items: center; gap: 12px; margin: 0 0 17px; padding: 12px; border: 1px solid rgba(148,163,184,.17); border-radius: 12px; background: #0D1624; }
+    .deploy-summary img,.deploy-summary .summary-placeholder { display: grid; place-items: center; flex: 0 0 58px; width: 58px; height: 58px; border-radius: 10px; object-fit: cover; color: #81B4FF; background: #13233A; }
+    .summary-placeholder svg { width: 25px; height: 25px; }
+    .deploy-summary strong { display: block; color: #F3F6FC; font-size: 13px; }
+    .deploy-summary small { display: block; margin-top: 3px; color: #96A4BA; font-size: 10px; }
+    .terminal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .terminal-live { display: inline-flex; align-items: center; gap: 7px; color: #65D6A8; font-size: 10px; font-weight: 750; letter-spacing: .08em; }
+    .terminal-live:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px rgba(52,211,153,.5); }
+    .terminal-actions { display: flex; gap: 6px; }
+    .terminal-actions button { min-height: 32px; padding: 7px 10px; font-size: 10px; }
+    .terminal-title { color: #D0DBEA; font-size: 12px; font-weight: 650; }
+    .terminal-prompt { color: #5EE0A4; font-weight: 750; }
+    .terminal-time { color: #8CA7C9; }
+    .terminal-level.error,.terminal-level.fatal { color: #FF7C8D; font-weight: 700; }
+    .terminal-level.warn { color: #FFD166; font-weight: 700; }
+    .terminal-level.info { color: #7DD3FC; font-weight: 700; }
+    .terminal-level.debug { color: #A7B3C5; font-weight: 700; }
+    .template-tag { padding: 4px 7px; border: 1px solid rgba(96,165,250,.22); border-radius: 99px; color: #AFCFFF; background: rgba(37,99,235,.1); font-size: 9px; font-weight: 650; white-space: nowrap; }
+    .market-empty { grid-column: 1 / -1; }
+    .deployment-meta { display: flex; align-items: center; gap: 5px; margin-top: 5px !important; color: #96A4BA !important; font-size: 10px !important; }
+    .deployment-meta svg { width: 13px; height: 13px; }
+    .env-accordion { margin: 14px 0; border: 1px solid rgba(148,163,184,.17); border-radius: 12px; background: #0D1624; }
+    .env-accordion summary { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; color: #C2CDE0; cursor: pointer; font-size: 11px; font-weight: 700; list-style: none; }
+    .env-accordion summary::-webkit-details-marker { display: none; }
+    .env-accordion summary span { display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 99px; color: #B8D5FF; background: rgba(37,99,235,.2); }
+    .env-fields { padding: 0 14px 10px; }
+    .env-fields label:first-child { margin-top: 2px; }
+    .mobile-bottom-nav { display: none; }
+    @media (min-width: 761px) { .grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); } }
+    @media (max-width: 760px) {
+      main#main { padding-bottom: 105px; }
+      footer { padding-bottom: calc(94px + env(safe-area-inset-bottom)); }
+      .mobile-bottom-nav { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 3px; padding: 7px 8px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(148,163,184,.17); background: rgba(9,14,24,.96); box-shadow: 0 -8px 24px rgba(0,0,0,.34); backdrop-filter: blur(14px); }
+      .mobile-bottom-nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 49px; padding: 5px 2px; border: 0; border-radius: 10px; color: #8290A5; background: transparent; box-shadow: none; font-size: 9px; font-weight: 600; }
+      .mobile-bottom-nav button svg { width: 17px; height: 17px; }
+      .mobile-bottom-nav button.active { color: #9CC5FF; background: rgba(37,99,235,.18); }
+      .mobile-bottom-nav button:hover { transform: none; color: #B7D4FF; background: rgba(37,99,235,.12); box-shadow: none; }
+      .market-controls { grid-template-columns: minmax(0,1fr) 116px; }
+      .market-controls > button { grid-column: 1 / -1; }
+      .bot-placeholder,.bot-card img { height: 166px; }
+      .welcome-panel { gap: 12px; }
+      .welcome-brand-art { flex-basis: 88px; width: 88px; border-radius: 13px; }
+      .auth-brand-art { width: 112px; height: 112px; margin-top: 14px; }
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .market-controls { grid-template-columns: 1fr 112px; gap: 8px; }
+      .market-controls > button { grid-column: 1 / -1; }
+      .deploy-stepper { gap: 6px; padding: 9px; font-size: 9px; }
+      .deploy-step { gap: 4px; }
+      .step-number { width: 19px; height: 19px; }
+      .terminal-head { align-items: flex-start; flex-direction: column; }
+      .terminal-actions { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -349,7 +526,8 @@
   <div id="nav-backdrop" onclick="closeSidebar()"></div>
   <main id="main"></main>
   <dialog id="dlg"></dialog>
-  <footer>© ADEZ BOT HUB · Built by Arnold Adez</footer>
+  <nav id="mobile-nav" class="mobile-bottom-nav" aria-label="Mobile navigation"></nav>
+  <footer>© ADEZ BOT HUB · Powered by ADEZ TECH</footer>
   <script>
     const $=s=>document.querySelector(s);
     const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -361,6 +539,8 @@
       wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v16H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 7h14a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5v2"/><path d="M15 13h.01"/></svg>',
       admin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
       menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+      search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>',
+      refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>',
       coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.5-1.5-3-1.5-1.4 0-2.5.7-2.5 1.8 0 2.8 5.5 1.1 5.5 4 0 1.2-1.2 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.6M12 6v12"/></svg>',
       cube:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg>',
       pulse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
@@ -372,7 +552,7 @@
       logout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>',
       close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>'
     }[name]||'');
-    let me=null,tab="bots",bots=[],mode="login",setup=false,poll=null,logT=null;
+    let me=null,tab="bots",bots=[],userDeployments=[],botSearch="",botFilter="all",mode="login",setup=false,poll=null,logT=null;
     async function api(p,m="GET",b){
       const r=await fetch("/api"+p,{method:m,headers:{"Content-Type":"application/json",Authorization:"Bearer "+(localStorage.t||"")},body:b?JSON.stringify(b):undefined});
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Error");return j}
@@ -387,6 +567,23 @@
     function closeSidebar(){document.querySelector(".sidebar")?.classList.remove("open");$("#nav-backdrop")?.classList.remove("show")}
     function toggleSidebar(){const s=$(".sidebar");if(!s)return;const open=s.classList.toggle("open");$("#nav-backdrop").classList.toggle("show",open)}
     function pageTitle(){return ({bots:"Bot marketplace",deps:"My deployments",buy:"Buy coins",admin:"Admin console"})[tab]||"Workspace"}
+    function renderBotCards(){
+      const root=$("#bot-results");if(!root)return;
+      const q=botSearch.trim().toLowerCase();
+      const list=bots.filter(x=>{
+        const matchesText=!q||[x.name,x.desc,x.repo].some(v=>String(v||"").toLowerCase().includes(q));
+        const price=Number(x.cost)||0;
+        return matchesText&&(botFilter==="all"||(botFilter==="free"&&price===0)||(botFilter==="paid"&&price>0));
+      });
+      const meta=$("#market-meta");if(meta)meta.textContent=`Showing ${list.length} of ${bots.length} bots`;
+      root.innerHTML=list.length?list.map(x=>{
+        const pic=safeUrl(x.pic),repo=safeUrl(x.repo),uses=userDeployments.filter(d=>d.botName===x.name).length;
+        return `<article class="card bot-card">${pic?`<img src="${pic}" alt="${esc(x.name)}" loading="lazy">`:`<div class="bot-placeholder">${icon("bots")}</div>`}<div class="bot-card-body"><div class="bot-card-title"><h3>${esc(x.name)}</h3><span class="template-tag">Bot template</span></div><p class="bot-desc">${esc(x.desc)||"Ready to configure and deploy in your workspace."}</p><div class="bot-details-row"><span>${icon("deploy")} ${uses} of your deployments</span>${repo?`<a href="${repo}" target="_blank" rel="noopener">GitHub repository ${icon("arrow")}</a>`:""}</div><div class="bot-card-footer"><span class="coin-cost">${icon("coin")} ${esc(x.cost)} coins</span><button class="button" onclick="dep('${x.id}')">Configure &amp; Deploy ${icon("arrow")}</button></div></div></article>`;
+      }).join(""):`<div class="empty-state market-empty">${icon("search")}<strong>${bots.length?"No matching bots":"No bot templates yet"}</strong><span>${bots.length?"Try another search or price filter.":"There are no bots listed in the marketplace right now."}</span></div>`;
+    }
+    const formatLogLines=lines=>lines.map(line=>esc(line)
+      .replace(/(\b\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:\.\d+)?Z?\b|\b\d\d:\d\d:\d\d\b)/g,'<span class="terminal-time">$1</span>')
+      .replace(/\b(ERROR|FATAL|WARN(?:ING)?|INFO|DEBUG)\b/gi,m=>`<span class="terminal-level ${m.toLowerCase().startsWith("warn")?"warn":m.toLowerCase()}">${m}</span>`)).join("\n");
     window.addEventListener("popstate",()=>{tab=routeForPath(location.pathname);draw()});
 
     async function authSubmit(e){e.preventDefault();
@@ -398,7 +595,7 @@
         <section class="auth-intro"><div class="welcome-kicker">${icon("spark")} Your bot hosting control plane</div>
           <h2>Deploy bots.<br><span style="color:#BCA4FF">Stay in control.</span></h2>
           <p>Manage your bot deployments, monitor runtime activity and keep everything organized from one focused workspace.</p>
-          <div class="auth-feature-list"><div class="auth-feature">${icon("check")} One place for your bot deployments</div><div class="auth-feature">${icon("shield")} Secure account access</div><div class="auth-feature">${icon("pulse")} Logs and runtime controls</div></div>
+          <div class="auth-feature-list"><div class="auth-feature">${icon("check")} One place for your bot deployments</div><div class="auth-feature">${icon("shield")} Secure account access</div><div class="auth-feature">${icon("pulse")} Logs and runtime controls</div></div><img class="auth-brand-art" src="/assets/adez-bot-hub-brand.png" alt="ADEZ BOT HUB preview powered by ADEZ TECH" loading="lazy">
         </section>
         <form class="card auth-card" onsubmit="authSubmit(event)"><h3>${mode=="login"?"Welcome back":"Create your account"}</h3><p class="auth-subtitle">${mode=="login"?"Sign in to continue to your workspace.":"Set up your ADEZ BOT HUB account."}</p>
           ${mode=="register"?'<label>Name</label><input name=name autocomplete=name required>':""}<label>Email</label><input name=email type=email autocomplete=email required>
@@ -408,24 +605,25 @@
         </form>
       </div>`},
       async bots(){
-        const [available,deployed]=await Promise.all([api("/bots"),api("/deployments")]);bots=available;
+        const [available,deployed]=await Promise.all([api("/bots"),api("/deployments")]);bots=available;userDeployments=deployed;
         const running=deployed.filter(x=>String(x.status).toLowerCase()==="running").length;
         const stat=(label,value,note,ic,tone="")=>`<div class="stat-card"><div class="stat-top"><span>${label}</span><span class="stat-icon ${tone}">${icon(ic)}</span></div><strong class="stat-value">${esc(value)}</strong><span class="stat-note">${note}</span></div>`;
         return `<div class="page-wrap">
-          <section class="welcome-panel"><div class="welcome-content"><div class="welcome-kicker">${icon("spark")} Workspace overview</div><h2>Welcome${me.name?`, ${esc(me.name.split(" ")[0])}`:""}</h2><p>Browse available bots and manage your deployments from one place. Your workspace activity and balance are shown below.</p></div></section>
+          <section class="welcome-panel"><div class="welcome-content"><div class="welcome-kicker">${icon("spark")} ADEZ BOT HUB · Powered by ADEZ TECH</div><h2>Welcome${me.name?`, ${esc(me.name.split(" ")[0])}`:""}</h2><p>Explore bot templates, configure the environment your bot needs, and manage deployments from one workspace.</p></div><img class="welcome-brand-art" src="/assets/adez-bot-hub-brand.png" alt="ADEZ BOT HUB website preview" loading="lazy"></section>
           <section class="stats-grid" aria-label="Workspace overview statistics">
             ${stat("Available bots",available.length,"Ready to deploy","cube")}
             ${stat("Your deployments",deployed.length,"Across your workspace","deploy","blue")}
             ${stat("Running now",running,"Current running status","pulse","green")}
             ${stat("Coin balance",me.coins,"Available in your wallet","coin")}
           </section>
-          <div class="section-head"><div><h3>Explore bots</h3><p>Choose a bot to view its deployment setup.</p></div><span class="heading-count">${icon("cube")} <strong>${available.length}</strong> available</span></div>
-          ${available.length?`<div class="grid">${available.map(x=>`<article class="card bot-card">${safeUrl(x.pic)?`<img src="${safeUrl(x.pic)}" alt="${esc(x.name)}" loading="lazy">`:""}<div class="bot-card-body"><div class="bot-card-title"><h3>${esc(x.name)}</h3></div><p class="bot-desc">${esc(x.desc)||"Ready for deployment in your workspace."}</p><div class="bot-card-footer"><span class="coin-cost">${icon("coin")} ${esc(x.cost)} coins</span><button class="button" onclick="dep('${x.id}')">Deploy ${icon("arrow")}</button></div></div></article>`).join("")}</div>`:`<div class="empty-state">${icon("cube")}<strong>No bots available yet</strong><span>There are no bots listed in the marketplace right now.</span></div>`}
+          <div class="section-head"><div><h3>Bot templates</h3><p>Choose a template to review its setup and configure deployment.</p></div><span class="heading-count">${icon("cube")} <strong>${available.length}</strong> available</span></div>
+          <div class="market-controls"><label class="market-search">${icon("search")}<input id="bot-search" type="search" placeholder="Search bots by name or description" value="${esc(botSearch)}" aria-label="Search bot templates"></label><select id="bot-filter" aria-label="Filter templates by price"><option value="all">All prices</option><option value="paid">Paid</option><option value="free">Free</option></select><button class="g" onclick="go('bots')">${icon("refresh")} Refresh</button></div>
+          <p class="market-meta" id="market-meta"></p><div class="grid" id="bot-results"></div>
         </div>`},
       async deps(){const d=await api("/deployments");
         clearTimeout(poll);if(d.some(x=>["queued","building"].includes(x.status)))poll=setTimeout(()=>{if(tab=="deps"&&!$("#dlg").open)draw()},4000);
         return `<div class="page-wrap"><div class="page-heading"><div><div class="eyebrow">Your workspace</div><h2>My deployments</h2><p>Review status, open logs, and manage the bots running in your account.</p></div><span class="heading-count">${icon("deploy")} <strong>${d.length}</strong> deployments</span></div>
-          ${d.length?`<div class="deploy-list">${d.map(x=>`<article class="card deployment-card"><div class="deployment-top"><div class="deployment-name"><h3>${esc(x.botName)}</h3><p>${esc(x.appName)}</p></div><span class="status-pill ${statusTone(x.status)}"><span class="status-dot"></span>${esc(x.status)}</span></div>
+          ${d.length?`<div class="deploy-list">${d.map(x=>`<article class="card deployment-card"><div class="deployment-top"><div class="deployment-name"><h3>${esc(x.botName)}</h3><p>${esc(x.appName)}</p>${x.startedAt?`<p class="deployment-meta">${icon("clock")} Started ${esc(new Date(x.startedAt).toLocaleString())}</p>`:""}</div><span class="status-pill ${statusTone(x.status)}"><span class="status-dot"></span>${esc(x.status)}</span></div>
           ${x.error?`<p class="deployment-error">${esc(x.error)}</p>`:""}
           ${safeUrl(x.pairLink)?`<a class="deployment-link" href="${safeUrl(x.pairLink)}" target="_blank" rel="noopener">${icon("arrow")} Pair your device</a>`:""}
           <div class="deployment-actions"><button class="g" onclick="logs('${x.id}')">View logs</button>
@@ -458,26 +656,34 @@
     };
 
     async function draw(){
+      const navItems=me?[["bots","Bots","bots"],["deps","My Bots","deploy"],["buy","Wallet","wallet"],...(isAdmin()?[ ["admin","Admin","admin"] ]:[])]:[];
       if(me){
-        const navItems=[["bots","Bots","bots"],["deps","My Bots","deploy"],["buy","Buy Coins","wallet"],...(isAdmin()?[ ["admin","Admin","admin"] ]:[])];
         const displayName=me.name||me.email||"Account";
         $("#top").innerHTML=`<aside class="sidebar" id="app-sidebar"><a class="brand" href="#" onclick="return false"><span class="brand-mark">${icon("brand")}</span><span class="brand-copy"><strong>ADEZ BOT HUB</strong><span>Bot control plane</span></span></a><div class="nav-label">Workspace</div><nav class="side-nav" aria-label="Main navigation">${navItems.map(([k,l,i])=>`<button class="nav-link ${tab==k?"active":""}" onclick="go('${k}')"${tab==k?' aria-current="page"':""}>${icon(i)}<span>${l}</span></button>`).join("")}</nav><div class="sidebar-spacer"></div><div class="wallet-mini"><div class="wallet-mini-label">${icon("coin")} Wallet balance</div><strong>${esc(me.coins)}</strong><small>Coins available</small></div><div class="sidebar-foot">${icon("shield")}<span>ADEZ BOT HUB · Workspace</span></div></aside><header class="topbar"><div class="topbar-left"><button class="menu-toggle" aria-label="Open navigation" onclick="toggleSidebar()">${icon("menu")}</button><div class="topbar-titles"><span class="crumb">Workspace / ${pageTitle()}</span><h1 class="topbar-title">${pageTitle()}</h1></div></div><div class="topbar-right"><span class="coin-chip">${icon("coin")} ${esc(me.coins)} <span class="mu">coins</span></span><div class="user-chip"><span class="avatar">${esc(displayName.trim().charAt(0).toUpperCase())}</span><span class="user-copy"><strong>${esc(displayName)}</strong><span>${esc(me.role||"user")}</span></span></div><button class="g" onclick="out()" aria-label="Log out" title="Log out">${icon("logout")}<span class="logout-label">Log out</span></button></div></header>`;
       }else{
         closeSidebar();$("#top").innerHTML=`<header class="public-topbar"><a class="brand" href="#" onclick="return false"><span class="brand-mark">${icon("brand")}</span><span class="brand-copy"><strong>ADEZ BOT HUB</strong><span>Bot control plane</span></span></a></header>`;
       }
+      $("#mobile-nav").innerHTML=me?navItems.map(([k,l,i])=>`<button class="${tab==k?"active":""}" onclick="go('${k}')"${tab==k?' aria-current="page"':""}>${icon(i)}<span>${l}</span></button>`).join(""):"";
+      $("#mobile-nav").style.display=me?"":"none";
       try{if(!me)setup=(await api("/config")).setup;$("#main").innerHTML=await V[me?tab:"auth"]()}
       catch(x){if(x.message=="Unauthorized")return out();$("#main").innerHTML=`<div class="page-wrap"><p class="notice">${esc(x.message)}</p></div>`}
+      if(me&&tab==="bots"){
+        const search=$("#bot-search"),filter=$("#bot-filter");
+        if(search){search.value=botSearch;search.oninput=()=>{botSearch=search.value;renderBotCards()}}
+        if(filter){filter.value=botFilter;filter.onchange=()=>{botFilter=filter.value;renderBotCards()}}
+        renderBotCards();
+      }
     }
 
-    async function dep(id){try{const f=await api(`/bots/${id}/env`),d=$("#dlg"),b=bots.find(b=>b.id==id);
-      d.innerHTML=`<form id="df"><div class="eyebrow">Deployment setup</div><h3>Deploy ${esc(b.name)}</h3><p class="mu">Provide the configuration values needed by this bot.</p>${f.length?"":"<p class=mu>No env variables found in repo.</p>"}${f.map(e=>`<label>${esc(e.key)}${e.required?" *":""} <span class=mu>${esc(e.desc)}</span></label><input name="${esc(e.key)}" value="${esc(e.value)}" ${e.required?"required":""}>`).join("")}<p class="err" id="de"></p><div class="dialog-actions"><button type="submit">Deploy · ${esc(b.cost)} coins</button><button type="button" class="g" onclick="$('#dlg').close()">Cancel</button></div></form>`;
+    async function dep(id){try{const f=await api(`/bots/${id}/env`),d=$("#dlg"),b=bots.find(b=>b.id==id),pic=safeUrl(b.pic),repo=safeUrl(b.repo);
+      d.innerHTML=`<form id="df"><div class="eyebrow">Configure deployment</div><div class="deploy-stepper"><span class="deploy-step"><span class="step-number">1</span>Template selected</span><span class="step-divider"></span><span class="deploy-step current"><span class="step-number">2</span>Configure</span></div><div class="deploy-summary">${pic?`<img src="${pic}" alt="">`:`<span class="summary-placeholder">${icon("bots")}</span>`}<div><strong>${esc(b.name)}</strong><small>${esc(b.desc)||"Bot template"}</small><small>${esc(b.cost)} coins · ${f.length} configuration variable${f.length===1?"":"s"}</small>${repo?`<a href="${repo}" target="_blank" rel="noopener">View GitHub repository</a>`:""}</div></div><p class="mu">Review the available configuration and enter any required values before deploying.</p>${f.length?`<details class="env-accordion" open><summary>Environment variables <span>${f.length}</span></summary><div class="env-fields">${f.map(e=>`<label>${esc(e.key)}${e.required?" *":""} <span class=mu>${esc(e.desc)}</span></label><input name="${esc(e.key)}" value="${esc(e.value)}" ${e.required?"required":""}>`).join("")}</div></details>`:`<p class="mu">No environment variables were found for this bot.</p>`}<p class="err" id="de"></p><div class="dialog-actions"><button type="submit">Configure &amp; Deploy · ${esc(b.cost)} coins</button><button type="button" class="g" onclick="$('#dlg').close()">Cancel</button></div></form>`;
       $("#df").onsubmit=async e=>{e.preventDefault();try{await api("/deploy","POST",{botId:id,env:Object.fromEntries(new FormData(e.target))});d.close();await refresh();go("deps")}catch(x){$("#de").textContent=x.message}};
       d.showModal()}catch(x){alert(x.message)}}
     async function act(id,a){try{await api(`/deployments/${id}/${a}`,"POST");draw()}catch(x){alert(x.message)}}
     async function delDep(id){if(!confirm("Delete this bot? Coins are not refunded."))return;try{await api("/deployments/"+id,"DELETE");draw()}catch(x){alert(x.message)}}
-    async function logs(id){const d=$("#dlg");d.innerHTML=`<div class="eyebrow">Runtime output</div><h3>Deployment logs</h3><pre id="lg">Loading…</pre><button class="g" onclick="$('#dlg').close()">Close</button>`;
-      const load=async()=>{try{const j=await api(`/deployments/${id}/logs`),p=$("#lg");if(!p)return;const bottom=p.scrollTop+p.clientHeight>=p.scrollHeight-20;p.textContent=j.lines.join("\n")||"(no output yet)";if(bottom)p.scrollTop=p.scrollHeight}catch{}};
-      clearInterval(logT);d.onclose=()=>clearInterval(logT);d.showModal();await load();$("#lg").scrollTop=1e9;logT=setInterval(load,2500)}
+    async function logs(id){const d=$("#dlg");d.innerHTML=`<div class="terminal-head"><div><div class="eyebrow">Runtime output</div><div class="terminal-title">Deployment console</div></div><span class="terminal-live">LIVE</span></div><div class="terminal-actions"><button class="g" id="refresh-logs">${icon("refresh")} Refresh</button><button class="g" id="copy-logs">Copy logs</button><button class="g" id="close-logs">Close</button></div><pre id="lg"><span class="terminal-prompt">$</span> Connecting to live output…</pre>`;
+      const load=async()=>{try{const j=await api(`/deployments/${id}/logs`),p=$("#lg");if(!p)return;const bottom=p.scrollTop+p.clientHeight>=p.scrollHeight-20;p.innerHTML=(j.lines.length?formatLogLines(j.lines):"(no output yet)");if(bottom)p.scrollTop=p.scrollHeight}catch{}};
+      clearInterval(logT);d.onclose=()=>clearInterval(logT);$("#refresh-logs").onclick=load;$("#close-logs").onclick=()=>d.close();$("#copy-logs").onclick=async()=>{try{await navigator.clipboard.writeText($("#lg").innerText);const b=$("#copy-logs");b.textContent="Copied";setTimeout(()=>{if($("#copy-logs"))$("#copy-logs").textContent="Copy logs"},1400)}catch{alert("Could not copy logs from this browser.")}};d.showModal();await load();$("#lg").scrollTop=1e9;logT=setInterval(load,2500)}
     async function buy(){try{const j=await api("/pay/init","POST",{coins:$("#nc").value});location.href=j.url}catch(x){$("#pe").textContent=x.message}}
     async function saveBot(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),id=d.id;delete d.id;
       try{await api(id?"/admin/bots/"+id:"/admin/bots",id?"PUT":"POST",d);draw()}catch(x){$("#be").textContent=x.message}}
