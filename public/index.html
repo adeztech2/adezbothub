@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADEZ BOT HUB</title>
+<style>
+:root{--bg:#0b0f1a;--card:#141b2d;--tx:#e8ecf6;--mu:#8b95b0;--ac:#25d366;--bd:#242e47}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--bd)}
+h1{font-size:18px;margin:0;color:var(--ac);letter-spacing:1px}nav{display:flex;gap:6px;flex-wrap:wrap}
+button{background:var(--ac);color:#04210f;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer;margin:2px 0}
+button.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+main{max-width:900px;margin:0 auto;padding:16px}a{color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:8px;background:#0003}
+input{width:100%;padding:9px;margin:4px 0 10px;background:#0b1224;color:var(--tx);border:1px solid var(--bd);border-radius:8px}
+label{font-size:12px;color:var(--mu)}.mu{color:var(--mu);font-size:13px}.err{color:#ff6b6b}
+footer{text-align:center;color:var(--mu);padding:24px;font-size:13px}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;max-width:640px;width:94%}
+table{width:100%;border-collapse:collapse}td{padding:6px;border-bottom:1px solid var(--bd);font-size:13px}
+pre{background:#050810;border:1px solid var(--bd);border-radius:8px;padding:10px;max-height:55vh;overflow:auto;font-size:12px;white-space:pre-wrap;word-break:break-word}
+.badge{font-size:11px;background:#25d36622;color:var(--ac);border-radius:6px;padding:2px 6px}
+</style></head><body>
+<div id="top"></div><main id="main"></main><dialog id="dlg"></dialog>
+<footer>© ADEZ BOT HUB · Built by Arnold Adez</footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||"")?esc(u):"";
+let me=null,tab="bots",bots=[],mode="login",setup=false,poll=null,logT=null;
+async function api(p,m="GET",b){
+  const r=await fetch("/api"+p,{method:m,headers:{"Content-Type":"application/json",Authorization:"Bearer "+(localStorage.t||"")},body:b?JSON.stringify(b):undefined});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Error");return j}
+const refresh=async()=>{me=await api("/me")};
+const go=t=>{tab=t;draw()};
+const out=()=>{localStorage.removeItem("t");me=null;draw()};
+const isAdmin=()=>me&&(me.role=="admin"||me.role=="superadmin");
+
+async function authSubmit(e){e.preventDefault();
+  try{const j=await api("/auth/"+mode,"POST",Object.fromEntries(new FormData(e.target)));localStorage.t=j.token;await refresh();draw()}
+  catch(x){$("#ae").textContent=x.message}}
+
+const V={
+ auth(){return `${setup?'<div class=card style="max-width:380px;margin:20px auto 0">👑 No accounts yet. The <b>first account you create becomes the Super Admin</b>.</div>':""}
+  <form class=card onsubmit="authSubmit(event)" style="max-width:380px;margin:30px auto"><h3>${mode=="login"?"Log in":"Create account"}</h3>
+  ${mode=="register"?'<label>Name</label><input name=name required>':""}<label>Email</label><input name=email type=email required>
+  <label>Password</label><input name=password type=password required><p class=err id=ae></p>
+  <button>${mode=="login"?"Log in":"Register"}</button> <button type=button class=g onclick="mode=mode=='login'?'register':'login';draw()">${mode=="login"?"Need an account?":"Have an account?"}</button></form>`},
+ async bots(){bots=await api("/bots");
+  return `<div class=grid>${bots.map(x=>`<div class=card>${safeUrl(x.pic)?`<img src="${safeUrl(x.pic)}" alt="">`:""}<h3>${esc(x.name)}</h3><p class=mu>${esc(x.desc)}</p><p>🪙 ${x.cost} coins</p><button onclick="dep('${x.id}')">Deploy</button></div>`).join("")||"<p class=mu>No bots yet.</p>"}</div>`},
+ async deps(){const d=await api("/deployments");
+  clearTimeout(poll);if(d.some(x=>["queued","building"].includes(x.status)))poll=setTimeout(()=>{if(tab=="deps"&&!$("#dlg").open)draw()},4000);
+  return d.map(x=>`<div class=card style="margin-bottom:10px"><b>${esc(x.botName)}</b> <span class=mu>${esc(x.appName)}</span>
+   <p>Status: <b>${esc(x.status)}</b> ${x.error?`<span class=err>${esc(x.error)}</span>`:""}</p>
+   ${safeUrl(x.pairLink)?`<p><a href="${safeUrl(x.pairLink)}" target=_blank rel=noopener>🔗 Pair your device</a></p>`:""}
+   <button class=g onclick="logs('${x.id}')">Logs</button>
+   ${["stopped","crashed","failed"].includes(x.status)?`<button onclick="act('${x.id}','start')">Start</button>`:`<button class=g onclick="act('${x.id}','stop')">Stop</button>`}
+   <button class=g onclick="act('${x.id}','redeploy')">Redeploy</button> <button class=g onclick="delDep('${x.id}')">Delete</button></div>`).join("")||"<p class=mu>You haven't deployed anything yet.</p>"},
+ async buy(){const c=await api("/config");
+  return `<div class=card style="max-width:380px"><h3>Buy coins</h3><p class=mu>1 coin = ${c.price} ${c.currency}</p><input id=nc type=number min=1 value=10><p class=err id=pe></p><button onclick="buy()">Pay with Paystack</button></div>`},
+ async admin(){const[u,b,d]=await Promise.all([api("/admin/users"),api("/bots"),api("/admin/deployments")]);bots=b;const sa=me.role=="superadmin";
+  return `<h3>Bot configuration</h3><form class=card onsubmit="saveBot(event)" id=bf><input type=hidden name=id>
+  <label>Name</label><input name=name required><label>Description</label><input name=desc>
+  <label>GitHub repo URL</label><input name=repo required placeholder="https://github.com/user/repo"><label>Branch</label><input name=branch value=main>
+  <label>Bot picture URL</label><input name=pic><label>Cost (coins)</label><input name=cost type=number min=0 required>
+  <label>Pair link</label><input name=pairLink><label>Start command (optional, default: npm start)</label><input name=startCmd>
+  <p class=err id=be></p><button>Save bot</button></form>
+  <h3>Bots</h3>${b.map(x=>`<div class=card style="margin-bottom:8px">${esc(x.name)} — ${x.cost}🪙 <button class=g onclick="edit('${x.id}')">Edit</button> <button class=g onclick="del('${x.id}')">Delete</button></div>`).join("")||"<p class=mu>None yet.</p>"}
+  <h3>Running bots (all users)</h3><table>${d.map(x=>`<tr><td>${esc(x.botName)}<br><span class=mu>${esc(x.owner)}</span></td><td>${esc(x.status)}</td><td><button class=g onclick="act('${x.id}','stop')">Stop</button> <button class=g onclick="logs('${x.id}')">Logs</button> <button class=g onclick="delDep('${x.id}')">Delete</button></td></tr>`).join("")||"<tr><td class=mu>None</td></tr>"}</table>
+  <h3>Users</h3><table>${u.map(x=>`<tr><td>${esc(x.name)} ${x.role!="user"?`<span class=badge>${x.role=="superadmin"?"super admin":"admin"}</span>`:""}${x.blocked?' <span class=err>blocked</span>':""}<br><span class=mu>${esc(x.email)}</span></td><td>🪙 ${x.coins}</td>
+   <td><input id="c${x.id}" type=number placeholder="coins" style="width:90px;margin:0"> <button onclick="addc('${x.id}')">Add</button>
+   ${sa&&x.role!="superadmin"?`<br><button class=g onclick="role('${x.id}','${x.role=="admin"?"user":"admin"}')">${x.role=="admin"?"Remove admin":"Make admin"}</button> <button class=g onclick="block('${x.id}',${!x.blocked})">${x.blocked?"Unblock":"Block"}</button>`:""}</td></tr>`).join("")}</table>`}
+};
+async function draw(){
+  $("#top").innerHTML=`<header><h1>ADEZ BOT HUB</h1>${me?`<nav>${[["bots","Bots"],["deps","My Bots"],["buy","Buy Coins"],...(isAdmin()?[["admin","Admin"]]:[])].map(([k,l])=>`<button class=g onclick="go('${k}')">${l}</button>`).join("")}<button class=g onclick="out()">Logout</button></nav><span>🪙 ${me.coins}</span>`:""}</header>`;
+  try{if(!me)setup=(await api("/config")).setup;$("#main").innerHTML=await V[me?tab:"auth"]()}catch(x){if(x.message=="Unauthorized")return out();$("#main").innerHTML=`<p class=err>${esc(x.message)}</p>`}}
+
+async function dep(id){try{const f=await api(`/bots/${id}/env`),d=$("#dlg"),b=bots.find(b=>b.id==id);
+  d.innerHTML=`<form id=df><h3>Deploy ${esc(b.name)}</h3>${f.length?"":"<p class=mu>No env variables found in repo.</p>"}${f.map(e=>`<label>${esc(e.key)}${e.required?" *":""} <span class=mu>${esc(e.desc)}</span></label><input name="${esc(e.key)}" value="${esc(e.value)}" ${e.required?"required":""}>`).join("")}<p class=err id=de></p><button>Deploy (🪙 ${b.cost})</button> <button type=button class=g onclick="$('#dlg').close()">Cancel</button></form>`;
+  $("#df").onsubmit=async e=>{e.preventDefault();try{await api("/deploy","POST",{botId:id,env:Object.fromEntries(new FormData(e.target))});d.close();await refresh();go("deps")}catch(x){$("#de").textContent=x.message}};
+  d.showModal()}catch(x){alert(x.message)}}
+async function act(id,a){try{await api(`/deployments/${id}/${a}`,"POST");draw()}catch(x){alert(x.message)}}
+async function delDep(id){if(!confirm("Delete this bot? Coins are not refunded."))return;try{await api("/deployments/"+id,"DELETE");draw()}catch(x){alert(x.message)}}
+async function logs(id){const d=$("#dlg");d.innerHTML=`<h3>Logs</h3><pre id=lg>Loading…</pre><button class=g onclick="$('#dlg').close()">Close</button>`;
+  const load=async()=>{try{const j=await api(`/deployments/${id}/logs`),p=$("#lg");if(!p)return;const bottom=p.scrollTop+p.clientHeight>=p.scrollHeight-20;p.textContent=j.lines.join("\n")||"(no output yet)";if(bottom)p.scrollTop=p.scrollHeight}catch{}};
+  clearInterval(logT);d.onclose=()=>clearInterval(logT);d.showModal();await load();$("#lg").scrollTop=1e9;logT=setInterval(load,2500)}
+async function buy(){try{const j=await api("/pay/init","POST",{coins:$("#nc").value});location.href=j.url}catch(x){$("#pe").textContent=x.message}}
+async function saveBot(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),id=d.id;delete d.id;
+  try{await api(id?"/admin/bots/"+id:"/admin/bots",id?"PUT":"POST",d);draw()}catch(x){$("#be").textContent=x.message}}
+function edit(id){const b=bots.find(b=>b.id==id),f=$("#bf");for(const k of["name","desc","repo","branch","pic","cost","pairLink","startCmd"])f[k].value=b[k]??"";f.id.value=id;f.scrollIntoView()}
+async function del(id){if(confirm("Delete this bot?")){await api("/admin/bots/"+id,"DELETE");draw()}}
+async function addc(id){try{await api(`/admin/users/${id}/coins`,"POST",{amount:$("#c"+id).value});await refresh();draw()}catch(x){alert(x.message)}}
+async function role(id,r){try{await api(`/admin/users/${id}/role`,"POST",{role:r});draw()}catch(x){alert(x.message)}}
+async function block(id,b){try{await api(`/admin/users/${id}/block`,"POST",{blocked:b});draw()}catch(x){alert(x.message)}}
+
+(async()=>{
+  if(localStorage.t){try{await refresh()}catch{}}
+  const ref=new URLSearchParams(location.search).get("reference");
+  if(me&&ref){try{await api("/pay/verify?reference="+encodeURIComponent(ref));await refresh()}catch{}history.replaceState({},"","/")}
+  draw()})();
+</script></body></html>
