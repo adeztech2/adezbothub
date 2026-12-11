@@ -11,6 +11,7 @@ if (!JWT_SECRET) { console.error('Set JWT_SECRET'); process.exit(1); }
 const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '200kb', verify: (req, _, buf) => (req.raw = buf) }));
+app.get('/health', (_, res) => res.status(200).type('text/plain').send('OK'));
 app.use(express.static('public'));
 
 const uid = () => crypto.randomUUID();
