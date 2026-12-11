@@ -4,7 +4,7 @@ require('dotenv').config();
 const express = require('express'), crypto = require('crypto'), bcrypt = require('bcryptjs'), jwt = require('jsonwebtoken');
 const { db, save, init, close, mode } = require('./db');
 const runner = require('./runner');
-const { JWT_SECRET, PAYSTACK_SECRET, BASE_URL = '', PORT = 3000, COIN_PRICE = 10, CURRENCY = 'NGN', GITHUB_TOKEN } = process.env;
+const { JWT_SECRET, PAYSTACK_SECRET, BASE_URL = '', PORT = 3000, COIN_PRICE = 10, CURRENCY = 'KES', GITHUB_TOKEN } = process.env;
 const MAX_PER_USER = Number(process.env.MAX_BOTS_PER_USER || 5);
 if (!JWT_SECRET) { console.error('Set JWT_SECRET'); process.exit(1); }
 
