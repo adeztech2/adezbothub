@@ -9,39 +9,37 @@ permissions: {}
 
 jobs:
   health-ping:
-    name: Ping Render health endpoint
+    name: Ping Render health endpoints
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
     steps:
-      - name: Request /health (30-second timeout)
+      - name: Request health endpoints (90-second timeout each)
         shell: bash
         run: |
-          set -euo pipefail
-          url="https://adezbothub.onrender.com/health"
-          response_file="$(mktemp)"
-          error_file="$(mktemp)"
-          trap 'rm -f "$response_file" "$error_file"' EXIT
-
-          curl_exit=0
-          http_code="$(curl --silent --show-error --location --connect-timeout 10 --max-time 30 \
-            --output "$response_file" --write-out '%{http_code}' "$url" 2>"$error_file")" || curl_exit=$?
-
-          if [[ "$curl_exit" -ne 0 ]]; then
-            echo "::error::Request to $url failed (curl exit $curl_exit)."
-            if [[ -s "$error_file" ]]; then
-              sed -n '1,8p' "$error_file" >&2
+          set -uo pipefail
+          urls=(
+            "https://baileys-pxjz.onrender.com/"
+            "https://adezhost.indevs.in/api/health"
+          )
+          failed=0
+          for url in "${urls[@]}"; do
+            response_file="$(mktemp)"
+            error_file="$(mktemp)"
+            curl_exit=0
+            http_code="$(curl --silent --show-error --location --connect-timeout 10 --max-time 90 \
+              --output "$response_file" --write-out '%{http_code}' "$url" 2>"$error_file")" || curl_exit=$?
+            if [[ "$curl_exit" -ne 0 ]]; then
+              echo "::error::Request to $url failed (curl exit $curl_exit)."
+              if [[ -s "$error_file" ]]; then
+                sed -n '1,8p' "$error_file" >&2
+              fi
+              failed=1
+            elif [[ "$http_code" != "200" ]]; then
+              echo "::error::Expected HTTP 200 from $url; received HTTP $http_code."
+              failed=1
+            else
+              echo "Health check succeeded: HTTP 200 from $url."
             fi
-            exit 1
-          fi
-
-          if [[ "$http_code" != "200" ]]; then
-            echo "::error::Expected HTTP 200 from $url; received HTTP $http_code."
-            if [[ -s "$response_file" ]]; then
-              echo "Response body (first 500 bytes):"
-              head -c 500 "$response_file" >&2
-              echo >&2
-            fi
-            exit 1
-          fi
-
-          echo "Health check succeeded: HTTP 200 from $url."
+            rm -f "$response_file" "$error_file"
+          done
+          exit "$failed"
